@@ -171,7 +171,8 @@ export const QuotedStatus: React.FC<QuotedStatusProps> = ({
   const { status, loadingState } = useAppSelector((state) =>
     getStatusSelector(state, { id: quotedStatusId, contextType }),
   );
-  const isQuoteLoaded = !!status && !status.get('isLoading');
+
+  const shouldLoadQuote = !status?.get('isLoading') && quoteState !== 'deleted';
 
   const accountId: string | null = status?.get('account')
     ? (status.get('account') as Account).id
