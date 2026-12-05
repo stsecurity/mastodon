@@ -19,6 +19,13 @@ RSpec.describe PollOptionsValidator do
     it { is_expected.to_not allow_values(%w(One Two Three)).for(:options).with_message(I18n.t('polls.errors.too_many_options', max: 2)) }
   end
 
+  context 'with the configured option limit' do
+    let(:options) { (1..20).map { |index| "Option #{index}" } }
+
+    it { is_expected.to allow_value(options).for(:options) }
+    it { is_expected.to_not allow_value(options + ['Option 21']).for(:options).with_message(I18n.t('polls.errors.too_many_options', max: 20)) }
+  end
+
   context 'when poll has duplicate options' do
     it { is_expected.to_not allow_values(%w(One One One)).for(:options).with_message(I18n.t('polls.errors.duplicate_options')) }
   end

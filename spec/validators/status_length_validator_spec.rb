@@ -5,8 +5,9 @@ require 'rails_helper'
 RSpec.describe StatusLengthValidator do
   subject { Fabricate.build :status }
 
-  before { stub_const 'StatusLengthValidator::MAX_CHARS', 100 }
+  before { stub_const 'StatusLengthValidator::MAX_CHARS', max_chars }
 
+  let(:max_chars) { 100 }
   let(:over_limit_text) { 'a' * described_class::MAX_CHARS * 2 }
 
   context 'when status is remote' do
@@ -72,6 +73,42 @@ RSpec.describe StatusLengthValidator do
     let(:zwj_sequence) { '🏳️‍⚧️' * described_class::MAX_CHARS }
 
     it { is_expected.to allow_values(multibyte_emoji, zwj_sequence).for(:text) }
+  end
+
+  context 'with the configured post limits' do
+    let(:max_chars) { described_class::MAX_CHARS }
+
+    context 'when the post has no content warning' do
+      let(:text) { '🏳️‍⚧️' * 500 }
+      let(:text_with_link) { [text_prefix, example_link].join(' ') }
+      let(:text_prefix) { 'a' * 476 }
+      let(:over_uncut_limit_message) { I18n.t('statuses.over_uncut_character_limit', max: 500) }
+
+      it { is_expected.to allow_values(text, text_with_link).for(:text) }
+      it { is_expected.to_not allow_value("#{text}a").for(:text).with_message(over_uncut_limit_message) }
+      it { is_expected.to_not allow_value("a#{text_with_link}").for(:text).with_message(over_uncut_limit_message) }
+
+      context 'when the spoiler text is stripped to an empty string' do
+        before { subject.spoiler_text = '   ' }
+
+        it { is_expected.to_not allow_value("#{text}a").for(:text).with_message(over_uncut_limit_message) }
+      end
+    end
+
+    context 'when the post has a content warning' do
+      before { subject.spoiler_text = 'CW' }
+
+      let(:text) { 'a' * 2_998 }
+
+      it { is_expected.to allow_value(text).for(:text) }
+      it { is_expected.to_not allow_value("#{text}a").for(:text).with_message(too_long_message) }
+    end
+
+    context 'when the content warning contains a non-breaking space' do
+      before { subject.spoiler_text = "\u00A0" }
+
+      it { is_expected.to allow_value('a' * 501).for(:text) }
+    end
   end
 
   private

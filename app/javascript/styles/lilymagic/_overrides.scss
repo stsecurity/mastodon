@@ -1,0 +1,75 @@
+.column-link--logo {
+  background: var(--theme-mascot) no-repeat bottom center / contain;
+  min-height: 40px;
+
+  > svg {
+    opacity: 0;
+  }
+}
+
+.column,
+.columns-area__panels__main,
+.columns-area__panels__pane__inner,
+.drawer,
+.link-footer,
+.notification-ungrouped {
+  background: var(--bg-page-transparent);
+}
+
+.link-footer {
+  padding: 10px;
+}
+
+.columns-area__panels {
+  gap: 0;
+}
+
+.notification-ungrouped .status:not(.status--is-quote) {
+  padding: 3px;
+}
+
+.app-form__toggle__label .hint {
+  color: var(--text);
+}
+
+.privacy-dropdown__option {
+  background: var(--color-bg-primary);
+}
+
+.navigation-panel__list-panel__header {
+  padding-inline-end: 0;
+}
+
+.navigation-panel__menu > .column-link,
+.navigation-panel__list-panel__header > .column-link {
+  border-radius: 4px;
+  margin-top: 5px;
+}
+
+.ui__navigation-bar {
+  background: var(--bg-page);
+  border-top: 0;
+}
+
+.account__wrapper {
+  padding-block: 15px;
+  padding-inline-start: 10px;
+}
+
+.prose {
+  color: var(--text);
+}
+
+.rules-list,
+.rules-list__text {
+  background: none;
+}
+
+.filter-form {
+  background: var(--bg-head);
+  color: var(--text-head);
+}
+
+.account-card {
+  background: var(--color-bg-primary);
+}

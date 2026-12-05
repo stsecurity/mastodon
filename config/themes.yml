@@ -1,1 +1,4 @@
 default: styles/application.scss
+linernotes_dark: styles/linernotes_dark.scss
+fault: styles/fault.scss
+lilymagic: styles/lilymagic.scss

@@ -1,28 +1,30 @@
 # frozen_string_literal: true
 
 class StatusLengthValidator < ActiveModel::Validator
-  MAX_CHARS = 500
+  MAX_CHARS = 3_000
+  MAX_UNCUT_CHARS = 500
   URL_PLACEHOLDER_CHARS = 23
   URL_PLACEHOLDER = 'x' * 23
 
   def validate(status)
     return unless status.local? && !status.reblog?
 
-    status.errors.add(:text, I18n.t('statuses.over_character_limit', max: MAX_CHARS)) if too_long?(status)
+    text = countable_text(status.text)
+    spoiler_text = status.spoiler_text
+
+    if countable_length([spoiler_text, text].join) > MAX_CHARS
+      status.errors.add(:text, I18n.t('statuses.over_character_limit', max: MAX_CHARS))
+    end
+
+    if spoiler_text.to_s.empty? && countable_length(text) > MAX_UNCUT_CHARS
+      status.errors.add(:text, I18n.t('statuses.over_uncut_character_limit', max: MAX_UNCUT_CHARS))
+    end
   end
 
   private
 
-  def too_long?(status)
-    countable_length(combined_text(status)) > MAX_CHARS
-  end
-
   def countable_length(str)
     str.each_grapheme_cluster.size
-  end
-
-  def combined_text(status)
-    [status.spoiler_text, countable_text(status.text)].join
   end
 
   def countable_text(str)

@@ -1,0 +1,44 @@
+@use 'foreground';
+@use 'background';
+@use 'highlights';
+@use 'material';
+@use 'actions';
+
+:root {
+  --text-page: var(--text);
+  --text-page-bold: var(--text-bold);
+  --text-page-muted: var(--text-muted);
+  --accent-text: #fff;
+}
+
+// Use the custom palette for components that consume Mastodon's color tokens.
+html[data-color-scheme],
+html:not([data-color-scheme]) {
+  --color-text-primary: var(--text);
+  --color-text-secondary: var(--text-muted);
+  --color-text-tertiary: var(--text-muted);
+  --color-text-brand: var(--theme-link);
+  --color-text-status-links: var(--theme-link);
+  --color-text-on-brand-base: var(--accent-text);
+  --color-bg-primary: var(--bg);
+  --color-bg-secondary: var(--bg-page);
+  --color-bg-tertiary: color-mix(in oklab, var(--bg), var(--text) 12%);
+  --color-bg-brand-base: var(--theme-button);
+  --color-bg-brand-base-hover: color-mix(in oklab, var(--theme-button), #000 15%);
+  --color-bg-brand-soft: color-mix(in oklab, var(--bg), var(--theme-link) 20%);
+  --color-bg-brand-softest: color-mix(in oklab, var(--bg), var(--theme-link) 10%);
+  --color-border-brand: var(--theme-link);
+  --color-border-brand-soft: color-mix(in oklab, var(--bg), var(--theme-link) 55%);
+}
+
+:root[data-contrast='high'] {
+  --text: var(--text-bold);
+  --text-muted: var(--text-bold);
+  --bg-page-transparent: var(--bg-page);
+  --color-text-primary: var(--text-bold);
+  --color-text-secondary: var(--text-bold);
+  --color-text-tertiary: var(--text-bold);
+  --color-text-brand: var(--theme-link);
+  --color-text-status-links: var(--theme-link);
+  --color-border-primary: var(--text-muted);
+}
