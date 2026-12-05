@@ -5,25 +5,21 @@
 # Table name: status_edits
 #
 #  id                           :bigint(8)        not null, primary key
-#  status_id                    :bigint(8)        not null
-#  account_id                   :bigint(8)
-#  text                         :text             default(""), not null
-#  spoiler_text                 :text             default(""), not null
-#  created_at                   :datetime         not null
-#  updated_at                   :datetime         not null
-#  ordered_media_attachment_ids :bigint(8)        is an Array
 #  media_descriptions           :text             is an Array
+#  ordered_media_attachment_ids :bigint(8)        is an Array
 #  poll_options                 :string           is an Array
 #  sensitive                    :boolean
+#  spoiler_text                 :text             default(""), not null
+#  text                         :text             default(""), not null
+#  created_at                   :datetime         not null
+#  updated_at                   :datetime         not null
+#  account_id                   :bigint(8)
 #  quote_id                     :bigint(8)
+#  status_id                    :bigint(8)        not null
 #
 
 class StatusEdit < ApplicationRecord
   include RateLimitable
-
-  self.ignored_columns += %w(
-    media_attachments_changed
-  )
 
   class PreservedMediaAttachment < ActiveModelSerializers::Model
     attributes :media_attachment, :description
@@ -55,27 +51,6 @@ class StatusEdit < ApplicationRecord
   def with_preview_card?
     false
   end
-
-  def with_media?
-    ordered_media_attachments.any?
-  end
-
-  def with_poll?
-    poll_options.present?
-  end
-
-  def poll
-    return @poll if defined?(@poll)
-    return @poll = nil if poll_options.blank?
-
-    @poll = Poll.new({
-      options: poll_options,
-      account_id: account_id,
-      status_id: status_id,
-    })
-  end
-
-  alias preloadable_poll poll
 
   def with_media?
     ordered_media_attachments.any?

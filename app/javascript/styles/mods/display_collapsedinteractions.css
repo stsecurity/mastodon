@@ -28,7 +28,7 @@ license: Public Domain
 
 .notification-favourite .status__content p,
 .notification-reblog .status__content p {
-    margin-bottom: 0px;
+    margin-bottom: 0;
 }
 
 .notification-favourite .status__action-bar,

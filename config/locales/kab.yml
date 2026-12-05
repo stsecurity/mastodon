@@ -10,7 +10,6 @@ kab:
     followers:
       one: Umeḍfaṛ
       other: Imeḍfaṛen
-    following: Yeṭṭafaṛ
     last_active: armud aneggaru
     nothing_here: Ulac kra da!
     posts:
@@ -39,6 +38,7 @@ kab:
         label: Snifel tamlilt
         no_role: War tamlilt
         title: Snifel tamlilt n %{username}
+      collections: Tilkensa
       confirm: Sentem
       confirmed: Yettwasentem
       confirming: Asentem
@@ -214,6 +214,18 @@ kab:
       scheduled_for: Yettusɣiwsen i %{time}
       scheduled_msg: Tamselɣut tettusɣiwes i usufeɣ!
       title: Ilɣa
+    collections:
+      accounts: Imiḍanen
+      back_to_account: Tuɣalin ɣer usebter n umiḍan
+      back_to_report: Tuɣalin ɣer usebter n uneqqis
+      batch:
+        report: Cetki ɣef
+      collection_title: Talkensit sɣur %{name}
+      contents: Agbur
+      number_of_accounts:
+        one: 1 n umiḍan
+        other: "%{count} n imiḍanen"
+      open: Ldi
     custom_emojis:
       assign_category: Efk taggayt
       by_domain: Taɣult
@@ -282,6 +294,39 @@ kab:
       domain: Taɣult
       new:
         create: Rnu taɣult
+      reset: Wennez
+      search: Nadi
+    email_subscriptions:
+      accounts:
+        account: Amiḍan
+        last_email: Imayl aneggaru
+        show:
+          disable_feature: Sens tamahilt
+          email: Tansa imayl
+          enable_feature: Rmed tamahilt
+          view_account: Wali amiḍan
+        status: Addad
+      compliance_settings:
+        additional_footer_text:
+          action: Sefrek
+        privacy_policy:
+          action: Sefrek
+          title: Tasertit n tbaḍnit
+      danger_zone:
+        disable_feature:
+          action: Kkes armad
+          title: Sens tamahilt
+        erase_all_data:
+          action: Kkes isefka
+          title: Kkes akk isefka
+      index:
+        disabled:
+          get_started: Aha bdu tura
+      roles:
+        accounts: Imiḍanen
+        manage_roles: Sefrek timlilin
+        role_name: Isem n temlilt
+        title: Timlilin
     export_domain_allows:
       no_file: Ula d yiwen ufaylu ma yettwafran
     export_domain_blocks:
@@ -391,10 +436,11 @@ kab:
       are_you_sure: Tetḥaq-eḍ?
       cancel: Sefsex
       category: Taggayt
+      collections: Tilkensa (%{count})
       comment:
         none: Ula yiwen
       confirm: Sentem
-      delete_and_resolve: Kkes tisuffaɣ
+      delete_and_resolve: Kkes agbur
       mark_as_resolved: Creḍ-it yefra
       mark_as_unresolved: Creḍ-it ur yefra ara
       no_one_assigned: Ula yiwen
@@ -409,6 +455,7 @@ kab:
       reported_account: Amiḍan yettumlen
       resolved: Fran
       status: Addad
+      statuses: Iznan (%{count})
       title: Ineqqisen
       unknown_action_msg: 'Tigawt tarussint: %{action}'
       unresolved: Ur yefra ara
@@ -421,6 +468,7 @@ kab:
         other: "%{count} n iseqdacen"
       categories:
         administration: Tadbelt
+        email: Imayl
         invites: Iɛeṛṛuḍen
         moderation: Aseɣyed
         special: Imeẓli
@@ -460,6 +508,7 @@ kab:
         profile_directory: Akaram n imaɣnuten
         title: Asnirem
         trends: Ayen mucaɛen
+        wrapstodon: Wrapstodon
       domain_blocks:
         all: I medden akk
         disabled: Ɣef ula yiwen
@@ -469,9 +518,8 @@ kab:
           public: Yal yiwen
       landing_page:
         values:
-          about: Ɣef
-          local_feed: Asuddem adigan
-          trends: Inezzaɣ
+          about: Asebter n Ɣef
+          local_feed: Asuddem usrid adigan
       registrations:
         title: Ajerred
       registrations_mode:
@@ -481,6 +529,7 @@ kab:
       title: Iɣewwaṛen n uqeddac
     site_uploads:
       delete: Kkes afaylu yulin
+    skip_to_content: Zgel ɣer ugbur
     software_updates:
       documentation_link: Issin ugar
       title: Llan ileqman
@@ -606,7 +655,6 @@ kab:
   application_mailer:
     notification_preferences: Snifel imenyafen n imayl
     salutation: "%{name},"
-    settings: 'Snifel imenyafen n imayl: %{link}'
     view: 'Ẓaṛ:'
     view_profile: Ssken-d amaɣnu
     view_status: Ssken-d tasuffiɣt
@@ -644,6 +692,7 @@ kab:
     progress:
       confirm: Asentem n imayl
       details: Isalli-inek·inem
+      list: Tikli n ujerred
       review: Tamuɣli-nneɣ
       rules: Abal n ilugan
     providers:
@@ -659,6 +708,7 @@ kab:
       invited_by: 'Tzemreḍ ad tkecmeḍ ɣer %{domain} s tanemmirt i tinnubga i d-teṭṭfeḍ sɣur :'
       preamble: Tiyi ttwasemmant-d yerna ttwaḍemnent sɣur imḍebbren n %{domain}.
       preamble_invited: Uqbel ad tkemmleḍ, ttxil-k·m ẓer ilugan i d-sbedden yimkariyen n %{domain}.
+      read_more: Ɣeṛ ugar
       title: Kra n yilugan igejdanen.
       title_invited: Tettwaɛerḍeḍ.
     security: Taɣellist
@@ -687,6 +737,12 @@ kab:
     confirm: Kemmel
     invalid_password: Yir awal uffir
     prompt: Sentem awal uffir send ad tkemleḍ
+  color_scheme:
+    auto: Awurman
+    dark: Ubrik
+    light: Aceɛlal
+  contrast:
+    auto: Awurman
   crypto:
     errors:
       invalid_key: maci d tasarut tameɣtut n Ed25519 neɣ Curve25519
@@ -723,9 +779,29 @@ kab:
         delete_statuses: Tukksa n tsuffeɣt
         none: Ɣur-wat
   edit_profile:
-    basic_information: Talɣut tamatut
-    hint_html: "<strong>Mudd udem i wayen ttwalin medden deg umaɣnu-inek azayez ɣer yidis n yiznan-ik.</strong> Imdanen niḍen zemren ad k-ḍefren yernu ad gen assaɣ yid-k mi ara tesɛuḍ amaɣnu yeccuṛen ed tugna n umaɣnu."
     other: Ayen nniḍen
+    redesign_body: Tura tzemreḍ ad tawḍeḍ ɣer usiẓreg n umaɣnu srid seg usebter n umaɣnu.
+    redesign_button: Ddu ɣer din
+    redesign_title: Tella tarrayt tamaynut i usiẓreg n umaɣnu
+  email_subscription_mailer:
+    confirmation:
+      action: Sentem tansa imayl
+      subject: Sentem tansa-k·m imayl
+    notification:
+      create_account: Snulfu-d amiḍan Mastodon
+      subject:
+        plural: Tisuffaɣ timaynutin sɣur %{name}
+        singular: 'Izen amaynut: "%{excerpt}"'
+      title:
+        plural: Tisuffaɣ timaynutin sɣur %{name}
+        singular: 'Izen amaynut: "%{excerpt}"'
+  email_subscriptions:
+    active: D urmid
+    confirmations:
+      show:
+        changed_your_mind: Tbeddleḍ ṛṛay-ik·im?
+    inactive: D arurmid
+    status: Addad
   emoji_styles:
     auto: Awurman
     native: Amlal
@@ -746,10 +822,10 @@ kab:
     blocks: Tregleḍ
     bookmarks: Ticraḍ
     csv: CSV
+    custom_filters: Imsizdigen
+    json: JSON
     lists: Tibdarin
     mutes: Wid tesgugmeḍ
-  featured_tags:
-    add_new: Rnu amaynut
   filters:
     contexts:
       account: Imeɣna
@@ -799,6 +875,7 @@ kab:
     types:
       blocking: Tabdart n yimiḍanen iweḥlen
       bookmarks: Ticraḍ
+      custom_filters: Imsizdigen
       following: Tabdert n wid teṭṭafareḍ
       lists: Tibdarin
       muting: Tabdert n wid tesgugmeḍ
@@ -843,6 +920,9 @@ kab:
     proceed_with_move: Awid imeḍfaṛen-ik
   moderation:
     title: Aseɣyed
+  notification_fallbacks:
+    generic:
+      sign_in: Qqen ar usnas web n Mastodon
   notification_mailer:
     favourite:
       subject: "%{name} yesmenyaf addad-ik·im"
@@ -1052,9 +1132,7 @@ kab:
   terms_of_service:
     title: Tiwtilin n useqdec
   themes:
-    contrast: Maṣṭudun (agnil awriran)
-    default: Maṣṭudun (Aberkan)
-    mastodon-light: Maṣṭudun (Aceɛlal)
+    default: Mastodon
   time:
     formats:
       default: "%d %b %Y, %H:%M"
@@ -1070,6 +1148,9 @@ kab:
     enabled_success: Asesteb s snat n tarrayin yermed akken iwata
     otp: Asnas n usesteb
     webauthn: Tisura n teɣlist
+  unsubscriptions:
+    create:
+      action: Ddu ɣer usebter agejdan n uqeddac
   user_mailer:
     appeal_approved:
       action: Iɣewwaṛen n umiḍan
@@ -1123,3 +1204,7 @@ kab:
     create:
       success: Tasarut-ik·im n tɣellist tettwarna akken iwata.
     delete: Kkes
+    nickname: Meffer isem
+  wrapstodon:
+    description: Wali amek i yesseqdec %{name} Mastodon aseggas-a!
+    title: Wrapstodon %{year} i %{name}

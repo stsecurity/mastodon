@@ -53,6 +53,22 @@ az:
       export: Xaricə köçür
     domain_blocks:
       export: Xaricə köçür
+    email_subscriptions:
+      additional_footer_texts:
+        show:
+          title: Əlavə alt məlumat mətni
+      compliance_settings:
+        additional_footer_text:
+          hint: Yalnız bülleten e-poçtlarının alt məlumatlarında görünən ixtiyari mətn
+          title: Əlavə alt məlumat mətni
+        privacy_policy:
+          title: Məxfilik siyasəti
+        title: Riayətlilik ayarları
+      danger_zone:
+        erase_all_data:
+          action: Veriləri sil
+          title: Bütün veriləri sil
+      purged_msg: Bütün e-poçt abunəlik veriləri silinir.
     export_domain_blocks:
       import:
         title: Əngəllənən domenləri daxilə köçür
@@ -209,9 +225,10 @@ az:
       data_removal: Göndərişləriniz və digər veriləriniz həmişəlik silinəcək
       irreversible: Hesabınızı bərpa edə və ya təkrar aktivləşdirə bilməyəcəksiniz
       more_details_html: Daha çox ayrıntı üçün <a href="%{terms_path}">məxfilik siyasətinə</a> baxın.
-  edit_profile:
-    basic_information: Təməl məlumatlar
-    hint_html: "<strong>İnsanların hər kəsə açıq profilinizdə və göndərişlərinizin yanında nə göstərmək istədiyinizi özəlləşdirin.</strong> Doldurulmuş bir profilə və bir profil şəklinə sahib olduğunuz zaman digər şəxslərin sizi izləmə və sizinlə əlaqə qurma ehtimalı yüksəkdir."
+  email_subscription_mailer:
+    notification:
+      footer:
+        privacy_html: E-poçtlar, Mastodon tərəfindən dəstəklənən %{domain} serverindən göndərilir. Bu serverin fərdi verilərinizi necə emal etdiyini anlamaq üçün <a href="%{privacy_policy_path}">Məxfilik Siyasətinə</a> baxın.
   errors:
     '403': Bu səhifəyə baxmaq üçün izniniz yoxdur.
   exports:
@@ -256,18 +273,13 @@ az:
       otp: iki faktorlu kimlik doğrulama tətbiqi
       password: parol
     description_html: Əgər tanımadığınız bir fəaliyyəti görsəniz, parolunuzu dəyişdirməyi və iki faktorlu kimlik doğrulamanı fəallaşdırmağı düşünə bilərsiniz
-  mail_subscriptions:
-    unsubscribe:
-      emails:
-        notification_emails:
-          reblog: təkrar paylaşma bildirişi e-poçtları
   migrations:
     incoming_migrations: Fərqli bir hesabdan daşı
     incoming_migrations_html: Başqa bir hesabdan bu hesaba daşımaq üçün əvvəlcə <a href="%{path}">bir hesab alias-ı yaratmalısınız</a>.
     proceed_with_move: İzləyiciləri daşı
     warning:
       disabled_account: Hazırkı hesabınız daha sonra istifadəyə yararsız olacaq. Ancaq, verilərin xaricə köçürülməsinə, həmçinin təkrar aktivləşdirmə prosesinə erişə biləcəksiniz.
-      other_data: Başqa heç bir veri avtomatik olaraq daşınmayacaq
+      other_data: Başqa (göndərişləriniz və izlədiyiniz hesabların siyahısı daxil olmaqla) heç bir veri avtomatik olaraq danışmayacaq
   moderation:
     title: Moderasiya
   notification_mailer:
@@ -337,10 +349,8 @@ az:
     enabled: Köhnə göndərişləri avtomatik sil
     enabled_hint: Aşağıdakı istisnalardan heç birinə uyuşmadığı müddətcə, göndərişləriniz qeyd edilmiş yaş həddinə çatdıqda avtomatik silinir
     exceptions: İstisnalar
-    explanation: Göndərişlərin silinməsi bahalı əməliyyat olduğu üçün, server çox məşğul olmadığı zaman bu proses yavaş-yavaş icra edilir. Bu səbəbdən, bəzi göndərişləriniz yaş həddinə çatdıqdan bir müddət sonra silinə bilər.
     ignore_reblogs: Təkrar paylaşımları yox say
     interaction_exceptions: Qarşılıqlı əlaqələrə əsaslanan istisnalar
-    interaction_exceptions_explanation: Nəzərə alın ki, bir göndəriş sevimlilərə əlavə edilmə və ya təkrar paylaşma həddini keçdikdən sonra həmin həddin altına düşsə belə, onun silinəcəyinə zəmanət verilmir.
     keep_direct: Birbaşa mesajları saxla
     keep_direct_hint: Birbaşa yazdığınız mesajların heç biri silinməyəcək
     keep_media: Media qoşmaları olan göndərişləri saxla

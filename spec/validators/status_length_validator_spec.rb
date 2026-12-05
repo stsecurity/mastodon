@@ -3,123 +3,125 @@
 require 'rails_helper'
 
 RSpec.describe StatusLengthValidator do
-  describe '#validate' do
-    before { stub_const("#{described_class}::MAX_CHARS", 500) } # Example values below are relative to this baseline
+  subject { Fabricate.build :status }
 
-    it 'does not add errors onto remote statuses' do
-      status = instance_double(Status, local?: false)
-      allow(status).to receive(:errors)
+  before { stub_const 'StatusLengthValidator::MAX_CHARS', max_chars }
 
-      subject.validate(status)
+  let(:max_chars) { 100 }
+  let(:over_limit_text) { 'a' * described_class::MAX_CHARS * 2 }
 
-      expect(status).to_not have_received(:errors)
+  context 'when status is remote' do
+    before { subject.update! account: Fabricate(:account, domain: 'host.example') }
+
+    it { is_expected.to allow_value(over_limit_text).for(:text) }
+    it { is_expected.to allow_value(over_limit_text).for(:spoiler_text).against(:text) }
+  end
+
+  context 'when status is a local reblog' do
+    before { subject.update! reblog: Fabricate(:status) }
+
+    it { is_expected.to allow_value(over_limit_text).for(:text) }
+    it { is_expected.to allow_value(over_limit_text).for(:spoiler_text).against(:text) }
+  end
+
+  context 'when text is over character limit' do
+    it { is_expected.to_not allow_value(over_limit_text).for(:text).with_message(too_long_message) }
+  end
+
+  context 'when content warning text is over character limit' do
+    it { is_expected.to_not allow_value(over_limit_text).for(:spoiler_text).against(:text).with_message(too_long_message) }
+  end
+
+  context 'when text and content warning combine to exceed limit' do
+    before { subject.text = 'a' * 50 }
+
+    it { is_expected.to_not allow_value('a' * 55).for(:spoiler_text).against(:text).with_message(too_long_message) }
+  end
+
+  context 'when text has space separated linkable URLs' do
+    let(:text) { [starting_string, example_link].join(' ') }
+
+    it { is_expected.to allow_value(text).for(:text) }
+  end
+
+  context 'when text has non-separated URLs' do
+    let(:text) { [starting_string, example_link].join }
+
+    it { is_expected.to_not allow_value(text).for(:text).with_message(too_long_message) }
+  end
+
+  context 'with excessively long URLs' do
+    let(:text) { "http://example.com/valid?#{'#foo?' * 1000}" }
+
+    it { is_expected.to_not allow_value(text).for(:text).with_message(too_long_message) }
+  end
+
+  context 'when remote account usernames cause limit excess' do
+    let(:text) { ('a' * 75) + " @alice@#{'b' * 30}.com" }
+
+    it { is_expected.to allow_value(text).for(:text) }
+  end
+
+  context 'when remote usernames are attached to long domains' do
+    let(:text) { "@alice@#{'b' * Extractor::MAX_DOMAIN_LENGTH * 2}.com" }
+
+    it { is_expected.to_not allow_value(text).for(:text).with_message(too_long_message) }
+  end
+
+  context 'with special character strings' do
+    let(:multibyte_emoji) { '✨' * described_class::MAX_CHARS }
+    let(:zwj_sequence) { '🏳️‍⚧️' * described_class::MAX_CHARS }
+
+    it { is_expected.to allow_values(multibyte_emoji, zwj_sequence).for(:text) }
+  end
+
+  context 'with the configured post limits' do
+    let(:max_chars) { described_class::MAX_CHARS }
+
+    context 'when the post has no content warning' do
+      let(:text) { '🏳️‍⚧️' * 500 }
+      let(:text_with_link) { [text_prefix, example_link].join(' ') }
+      let(:text_prefix) { 'a' * 476 }
+      let(:over_uncut_limit_message) { I18n.t('statuses.over_uncut_character_limit', max: 500) }
+
+      it { is_expected.to allow_values(text, text_with_link).for(:text) }
+      it { is_expected.to_not allow_value("#{text}a").for(:text).with_message(over_uncut_limit_message) }
+      it { is_expected.to_not allow_value("a#{text_with_link}").for(:text).with_message(over_uncut_limit_message) }
+
+      context 'when the spoiler text is stripped to an empty string' do
+        before { subject.spoiler_text = '   ' }
+
+        it { is_expected.to_not allow_value("#{text}a").for(:text).with_message(over_uncut_limit_message) }
+      end
     end
 
-    it 'does not add errors onto local reblogs' do
-      status = instance_double(Status, local?: false, reblog?: true)
-      allow(status).to receive(:errors)
+    context 'when the post has a content warning' do
+      before { subject.spoiler_text = 'CW' }
 
-      subject.validate(status)
+      let(:text) { 'a' * 2_998 }
 
-      expect(status).to_not have_received(:errors)
+      it { is_expected.to allow_value(text).for(:text) }
+      it { is_expected.to_not allow_value("#{text}a").for(:text).with_message(too_long_message) }
     end
 
-    it 'adds an error when content warning is over character limit' do
-      status = status_double(spoiler_text: 'a' * 520)
-      subject.validate(status)
-      expect(status.errors).to have_received(:add)
-    end
+    context 'when the content warning contains a non-breaking space' do
+      before { subject.spoiler_text = "\u00A0" }
 
-    it 'adds an error when text is over character limit' do
-      status = status_double(text: 'a' * 520)
-      subject.validate(status)
-      expect(status.errors).to have_received(:add)
-    end
-
-    it 'adds an error when text and content warning are over character limit total' do
-      status = status_double(spoiler_text: 'a' * 250, text: 'b' * 251)
-      subject.validate(status)
-      expect(status.errors).to have_received(:add)
-    end
-
-    it 'reduces calculated length of auto-linkable space-separated URLs' do
-      text = [starting_string, example_link].join(' ')
-      status = status_double(text: text)
-
-      subject.validate(status)
-      expect(status.errors).to_not have_received(:add)
-    end
-
-    it 'does not reduce calculated length of non-autolinkable URLs' do
-      text = [starting_string, example_link].join
-      status = status_double(text: text)
-
-      subject.validate(status)
-      expect(status.errors).to have_received(:add)
-    end
-
-    it 'does not reduce calculated length of count overly long URLs' do
-      text = "http://example.com/valid?#{'#foo?' * 1000}"
-      status = status_double(text: text)
-      subject.validate(status)
-      expect(status.errors).to have_received(:add)
-    end
-
-    it 'counts only the front part of remote usernames' do
-      text   = ('a' * 475) + " @alice@#{'b' * 30}.com"
-      status = status_double(text: text)
-
-      subject.validate(status)
-      expect(status.errors).to_not have_received(:add)
-    end
-
-    it 'does count both parts of remote usernames for overly long domains' do
-      text   = "@alice@#{'b' * 500}.com"
-      status = status_double(text: text)
-
-      subject.validate(status)
-      expect(status.errors).to have_received(:add)
-    end
-
-    it 'counts multi byte emoji as single character' do
-      text = '✨' * 500
-      status = status_double(text: text)
-
-      subject.validate(status)
-      expect(status.errors).to_not have_received(:add)
-    end
-
-    it 'counts ZWJ sequence emoji as single character' do
-      text = '🏳️‍⚧️' * 500
-      status = status_double(text: text)
-
-      subject.validate(status)
-      expect(status.errors).to_not have_received(:add)
+      it { is_expected.to allow_value('a' * 501).for(:text) }
     end
   end
 
   private
 
+  def too_long_message
+    I18n.t('statuses.over_character_limit', max: described_class::MAX_CHARS)
+  end
+
   def starting_string
-    'a' * 476
+    'a' * 76
   end
 
   def example_link
     "http://#{'b' * 30}.com/example"
-  end
-
-  def status_double(spoiler_text: '', text: '')
-    instance_double(
-      Status,
-      spoiler_text: spoiler_text,
-      text: text,
-      errors: activemodel_errors,
-      local?: true,
-      reblog?: false
-    )
-  end
-
-  def activemodel_errors
-    instance_double(ActiveModel::Errors, add: nil)
   end
 end

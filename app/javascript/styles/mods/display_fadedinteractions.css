@@ -6,4 +6,6 @@ Fade out faved/boosted toots in notifications:
 author: trwnh
 license: Public Domain
 */
-.status.muted {opacity: 0.5}
+:root:not([data-contrast="high"]) .status.muted {
+  opacity: 0.5;
+}

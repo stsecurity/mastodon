@@ -8,7 +8,7 @@ RSpec.describe PrivateAddressCheck do
 
     it 'returns true for private addresses' do
       expect(private_ips)
-        .to all satisfy('return true') { |addr| described_class.private_address?(IPAddr.new(addr)) }
+        .to all(satisfy { |addr| described_class.private_address?(IPAddr.new(addr)) })
     end
   end
 end

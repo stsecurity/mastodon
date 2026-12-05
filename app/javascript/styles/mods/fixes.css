@@ -1,5 +1,5 @@
 .admin-wrapper .sidebar ul a {
-    border-radius: 0px !important;
+    border-radius: 0 !important;
 }
 
 .admin-wrapper .content .directory__tag h4 {
@@ -28,5 +28,5 @@
 }
 
 .getting-started__trends h4 {
-    color: var(--textPage) !important;
+    color: var(--text-page) !important;
 }

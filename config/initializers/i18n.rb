@@ -64,6 +64,7 @@ Rails.application.configure do
     :mr,
     :ms,
     :my,
+    :'nan-TW',
     :nl,
     :nn,
     :no,
@@ -96,7 +97,6 @@ Rails.application.configure do
     :vi,
     :zgh,
     :'zh-CN',
-    :'zh-YR',
     :'zh-HK',
     :'zh-TW',
   ]

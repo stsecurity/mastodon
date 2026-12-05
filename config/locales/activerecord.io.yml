@@ -32,6 +32,12 @@ io:
           attributes:
             url:
               invalid: ne esas valida URL
+        collection:
+          attributes:
+            collection_items:
+              too_many: esas tro multa, ne multa ol %{count} esas permisita
+            tag:
+              unusable: ne povas uzesar
         doorkeeper/application:
           attributes:
             website:

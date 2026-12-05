@@ -10,10 +10,6 @@ az:
         setting_aggregate_reblogs: Təzəlikcə təkrar paylaşılmış göndərişlər üçün yeni təkrar paylaşımlar göstərilməsin (yalnız yeni alınan təkrar paylaşımlara təsir edir).
         setting_always_send_emails: Normalda, Mastodon-u aktiv olaraq istifadə etdiyiniz zaman e-poçt bildirişləri göndərilməyəcək
         setting_default_sensitive: Həssas media, ilkin olaraq gizlədilir və bir kliklə göstərilə bilər
-        setting_display_media_default: Həssas olaraq işarələnmiş medianı gizlət
-        setting_display_media_hide_all: Medianı həmişə gizlət
-        setting_display_media_show_all: Medianı həmişə göstər
-        setting_system_scrollbars_ui: Yalnız Safari və Chrome əaslı masaüstü brauzerlərinə tətbiq olunur
         setting_use_blurhash: Meyillər, gizli vizualların rənglərinə əsaslanır, ancaq ayrıntıları gizlədir
         setting_use_pending_items: Lenti avtomatik diyirləmək əvəzinə, zaman xətti güncəlləmələrini tək bir kliklə gizlət
       domain_allow:
@@ -34,7 +30,6 @@ az:
         otp: 'Telefon tətbiqiniz tərəfindən yaradılmış iki faktorlu kodu daxil edin və ya geri qaytarma kodlarınızdan birini istifadə edin:'
         webauthn: Əgər USB açarıdırsa, taxdığınıza və gərək olarsa üzərinə toxunduğunuza əmin olun.
       user:
-        chosen_languages: İşarələnsə, yalnız seçilmiş dillərdəki göndərişlər ümumi zaman xətlərində nümayiş etdiriləcək
         role: Rol, istifadəçinin sahib olduğu izinlərə nəzarət edir.
       user_role:
         permissions_as_keys: Bu rola sahib istifadəçilər bunlara erişə biləcək...
@@ -74,6 +69,8 @@ az:
       form_admin_settings:
         show_domain_blocks: Əngəllənən domenləri göstər
         site_terms: Məxfilik Siyasəti
+      form_email_subscriptions_confirmation:
+        agreement_privacy_and_terms: Məxfilik Siyasəti və Xidmət Şərtlərini güncəllədim.
       ip_block:
         severities:
           no_access: Erişimi əngəllə
@@ -85,9 +82,6 @@ az:
         mention: Kimsə adınızı çəkdi
         quote: Kimsə sizdən sitat gətirdi
         reblog: Kimsə göndərişinizi təkrar paylaşdı
-      user:
-        date_of_birth_1i: Gün
-        date_of_birth_3i: İl
       user_role:
         permissions_as_keys: İzinlər
       username_block:

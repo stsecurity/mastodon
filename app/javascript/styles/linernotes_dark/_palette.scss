@@ -1,0 +1,21 @@
+:root {
+  --bg: #1a1515;
+  --text: #e1e1e1;
+  --text-bold: #fff;
+  --text-muted: #999d9c;
+  --bg-page: #2a2625;
+  --bg-head: #ff7a17;
+  --text-head: #1a1515;
+  --accent: #03b400;
+  --theme-link: #77e472;
+  --theme-button: #237524;
+}
+
+:root[data-color-scheme='light'] {
+  --bg: #fffbf8;
+  --text: #2a2625;
+  --text-bold: #1a1515;
+  --text-muted: #5f5855;
+  --bg-page: #ebe0d9;
+  --theme-link: #236823;
+}
