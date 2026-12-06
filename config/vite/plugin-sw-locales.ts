@@ -33,7 +33,7 @@ const KEEP_KEYS = [
   'notification.status',
   'notification.update',
   'notification.admin.sign_up',
-  'status.show_more',
+  'content_warning.show_more',
   'status.reblog',
   'status.favourite',
   'notifications.group',

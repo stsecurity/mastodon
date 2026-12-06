@@ -133,7 +133,7 @@ export const handlePush = (event) => {
 const actionExpand = preferred_locale => ({
   action: 'expand',
   icon: '/web-push-icon_expand.png',
-  title: formatMessage('status.show_more', preferred_locale),
+  title: formatMessage('content_warning.show_more', preferred_locale),
 });
 
 const actionReblog = preferred_locale => ({
