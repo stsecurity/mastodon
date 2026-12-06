@@ -1,6 +1,14 @@
 .column-link--logo {
-  background: var(--theme-mascot) no-repeat bottom center / contain;
+  position: relative;
   min-height: 40px;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    background: var(--theme-mascot) no-repeat bottom center / contain;
+    pointer-events: none;
+    content: '';
+  }
 
   > svg {
     opacity: 0;
