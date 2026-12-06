@@ -4,6 +4,10 @@
 @use 'material';
 @use 'actions';
 
+.compose-panel {
+  --link-footer-inline-padding: 10px;
+}
+
 :root {
   --text-page: var(--text);
   --text-page-bold: var(--text-bold);

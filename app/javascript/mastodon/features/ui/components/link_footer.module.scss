@@ -8,7 +8,8 @@
   color: var(--color-text-secondary);
 
   &[data-context='default'] {
-    padding: 20px 0;
+    padding-block: 20px;
+    padding-inline: var(--link-footer-inline-padding, 0);
   }
 
   &[data-context='multi-column'] {
