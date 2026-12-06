@@ -99,6 +99,7 @@ Rails.application.configure do
     :'zh-CN',
     :'zh-HK',
     :'zh-TW',
+    :'zh-YR',
   ]
 
   config.i18n.default_locale = begin
@@ -110,4 +111,9 @@ Rails.application.configure do
       :en
     end
   end
+
+  # Use standard Simplified Chinese for framework strings outside the custom catalog.
+  default_fallbacks = config.i18n.fallbacks || []
+  default_fallbacks = config.i18n.default_locale if default_fallbacks == true
+  config.i18n.fallbacks = [*default_fallbacks, { 'zh-YR': :'zh-CN' }]
 end

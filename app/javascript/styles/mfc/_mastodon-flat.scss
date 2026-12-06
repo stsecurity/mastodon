@@ -46,3 +46,34 @@ html:not([data-color-scheme]) {
   --color-text-status-links: var(--theme-link);
   --color-border-primary: var(--text-muted);
 }
+
+// Keep the legacy header palette outside the light settings notices.
+.flash-message,
+.flash-message.notice,
+.flash-message.translation-prompt,
+.simple_form .warning,
+.table-form .warning {
+  &:not(:where(:root[data-color-scheme='light'] .admin-wrapper .flash-message)) {
+    background: var(--bg-head);
+    color: var(--text-head);
+  }
+}
+
+:root[data-color-scheme='light'] .admin-wrapper .content {
+  --accent: var(--theme-button);
+
+  :where(h2):not(.heading-medium),
+  .heading-small {
+    border-top-color: var(--color-text-secondary);
+  }
+
+  .flash-message:not(.notice, .warning, .alert) {
+    background-color: var(--color-bg-brand-softest);
+    color: var(--color-text-primary);
+  }
+
+  .flash-message a {
+    color: var(--color-text-brand);
+    text-decoration: underline;
+  }
+}

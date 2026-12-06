@@ -43,13 +43,8 @@ headers and warnings
 /*    .list-editor h4,
     .admin-wrapper .content h4,*/
         .admin-wrapper .sidebar ul ul a.selected,
-    .flash-message,
-        .flash-message.notice,
-        .flash-message.translation-prompt,
     .column-inline-form,
         .column-inline-form .icon-button,
-        .simple_form .warning,
-        .table-form .warning,
     .pagination .current,
     .account-role,
     .batch-table__toolbar {
